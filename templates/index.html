@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Tracker</title>
+    <meta name="description" content="Track and share Google Cloud BigQuery release notes instantly.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Tweet Composer Panel -->
+        <aside class="composer-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-database"></i></span>
+                    <h2>BQ Release Hub</h2>
+                </div>
+            </div>
+            
+            <div class="composer-card">
+                <h3><i class="fa-brands fa-x-twitter"></i> Tweet Composer</h3>
+                <p class="composer-instruction">Select updates from the feed to compile your tweet automatically.</p>
+                
+                <div class="composer-input-wrapper">
+                    <textarea id="tweet-text" placeholder="Your tweet will appear here... Select updates or type custom text." maxlength="280"></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span>/280
+                    </div>
+                </div>
+                
+                <div class="composer-options">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="include-link" checked>
+                        <span class="slider"></span>
+                        <span class="label-text">Include official link</span>
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="include-hashtags" checked>
+                        <span class="slider"></span>
+                        <span class="label-text">Include #BigQuery #GCP</span>
+                    </label>
+                </div>
+                
+                <button id="btn-tweet" class="btn btn-primary btn-block">
+                    <i class="fa-brands fa-x-twitter"></i> Post to X / Twitter
+                </button>
+                <button id="btn-clear-composer" class="btn btn-outline btn-block">
+                    <i class="fa-solid fa-trash-can"></i> Clear Selection
+                </button>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>Designed with <i class="fa-solid fa-heart text-danger"></i> for BigQuery developers.</p>
+            </div>
+        </aside>
+
+        <!-- Main Feed Area -->
+        <main class="feed-main">
+            <header class="feed-header">
+                <div class="header-info">
+                    <h1>BigQuery Release Notes</h1>
+                    <p>Stay up to date with the latest changes, features, and deprecations in Google Cloud BigQuery.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Search release notes...">
+                        <button id="clear-search" class="clear-search-btn" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <button id="btn-refresh" class="btn btn-accent">
+                        <i id="refresh-icon" class="fa-solid fa-arrows-rotate"></i>
+                        <span>Refresh Feed</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Status Alerts -->
+            <div id="status-container" class="status-container"></div>
+
+            <!-- Release Notes List -->
+            <div class="feed-content">
+                <!-- Loader -->
+                <div id="feed-loader" class="feed-loader">
+                    <div class="spinner"></div>
+                    <p>Fetching latest release notes from Google Cloud...</p>
+                </div>
+
+                <!-- Feed Container -->
+                <div id="notes-container" class="notes-container" style="display: none;">
+                    <!-- Notes cards will be injected here by Javascript -->
+                </div>
+
+                <!-- Empty/No Results State -->
+                <div id="empty-state" class="empty-state" style="display: none;">
+                    <div class="empty-icon"><i class="fa-solid fa-newspaper"></i></div>
+                    <h3>No release notes found</h3>
+                    <p>Try refining your search query or refreshing the feed.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
